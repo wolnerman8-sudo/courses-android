@@ -105,6 +105,8 @@ private fun App() {
                         onScanBarcode = { formBeforeScan = d; dest = Dest.Scan(true) },
                         onDelete = if (d.form.id != 0L) { { id -> pendingDelete = id } } else null,
                         onOtherBrand = { f -> dest = Dest.Form(ProductEditLogic.otherBrand(f), "Autre marque") },
+                        onOpenExisting = { dest = Dest.Fiche(it.id) },
+                        onOtherBrandExisting = { f -> dest = Dest.Form(f, "Autre marque") },
                     )
                 }
                 is Dest.Scan -> {
